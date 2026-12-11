@@ -1,0 +1,2 @@
+# The USB media partition is always the third partition of the SD card.
+KERNEL=="mmcblk0p3", SUBSYSTEM=="block", SYMLINK+="usbstoragescreen-media"

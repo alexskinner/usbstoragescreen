@@ -1,0 +1,15 @@
+[Unit]
+Description=usbstoragescreen first boot: create the USB media partition
+DefaultDependencies=no
+After=local-fs.target systemd-udev-settle.service systemd-udevd.service
+Before=usbstoragescreen-gadget.service usbstoragescreen-player.service ssh.service sysinit.target
+ConditionPathExists=!/var/lib/usbstoragescreen/firstboot-done
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/usbstoragescreen/firstboot.sh
+StandardOutput=journal+console
+
+[Install]
+WantedBy=sysinit.target

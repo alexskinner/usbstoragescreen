@@ -1,0 +1,9 @@
+[Unit]
+Description=usbstoragescreen: write a diagnostic log 90 s after boot
+
+[Timer]
+OnBootSec=90s
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

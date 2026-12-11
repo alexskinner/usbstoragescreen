@@ -1,0 +1,15 @@
+[Unit]
+Description=usbstoragescreen: present the media partition to the PC as a USB drive
+DefaultDependencies=no
+After=local-fs.target usbstoragescreen-firstboot.service systemd-modules-load.service
+Wants=usbstoragescreen-firstboot.service
+Before=usbstoragescreen-player.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/usbstoragescreen/gadget.sh start
+ExecStop=/usr/lib/usbstoragescreen/gadget.sh stop
+
+[Install]
+WantedBy=sysinit.target

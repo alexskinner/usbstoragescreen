@@ -1,0 +1,14 @@
+[Unit]
+Description=usbstoragescreen: play media from the USB drive on HDMI
+After=usbstoragescreen-gadget.service systemd-udev-settle.service
+Wants=usbstoragescreen-gadget.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/lib/usbstoragescreen/usbstoragescreen.py
+Restart=always
+RestartSec=2
+Nice=-5
+
+[Install]
+WantedBy=multi-user.target

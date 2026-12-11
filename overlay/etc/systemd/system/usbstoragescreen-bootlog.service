@@ -1,0 +1,6 @@
+[Unit]
+Description=usbstoragescreen: write a diagnostic log to the SD card boot partition
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/usbstoragescreen/bootlog.sh

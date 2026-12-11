@@ -1,0 +1,14 @@
+{
+  "resolution": "auto",
+  "orientation": "landscape",
+  "fit": "contain",
+  "mode": "auto",
+  "file": "",
+  "slideshow_interval_seconds": 10,
+  "shuffle": false,
+  "audio": true,
+  "volume": 100,
+  "background_color": "#000000",
+  "hardware_decoding": true,
+  "extra_mpv_options": []
+}
